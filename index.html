@@ -276,7 +276,7 @@
                 <div class="page-title">Fundos Aprovados</div>
             </div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                <button class="btn-ver-todos" id="verTodosBtn">≡ Ver todos os fundos</button>
+                <button class="btn-ver-todos" id="verTodosBtn">Ver todos</button>
                 <button class="admin-btn" id="adminBtn">🔧 Atualizar base</button>
             </div>
         </div>
@@ -1231,7 +1231,7 @@
             renderListaFundos(activeRatingFilter === 'all' ? null : activeRatingFilter);
         } else {
             btn.classList.remove('active');
-            btn.textContent = '≡ Ver todos os fundos';
+            btn.textContent = 'Ver todos';
             listArea.style.display = 'none';
         }
     });
