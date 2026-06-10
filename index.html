@@ -7,6 +7,7 @@
     <title>Fundos Aprovados</title>
     <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@400,0&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg:    #0d0f17;
@@ -37,35 +38,175 @@
             --blue:  #1565c0;
         }
 
-        /* ── Header / topbar ── */
-        .header {
-            background: var(--bg2); border-bottom: 1px solid var(--border);
-            padding: 0 1.5rem; height: 58px;
-            display: flex; align-items: center; justify-content: space-between;
-            position: sticky; top: 0; z-index: 100;
+        /* ==================== TOPBAR PADRÃO HUB FINANCEIRO ==================== */
+        .hub-topbar {
+            --bg-topbar: #141720;
+            --border-topbar: #2a2e3f;
+            --text-topbar: #e1e3ef;
+            --text2-topbar: #9a9eb8;
+            --text3-topbar: #5c6080;
+            --gold-topbar: #f5c842;
+            --amber-topbar: #e0ac2c;
+            font-family: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg-topbar);
+            border-bottom: 1px solid var(--border-topbar);
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1rem;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 200;
         }
-        .header-logo {
-            display: flex; align-items: center; gap: 10px;
-            font-size: 14px; font-weight: 600; color: var(--text2);
+        body.light .hub-topbar {
+            --bg-topbar: #ffffff;
+            --border-topbar: #d4d8e2;
+            --text-topbar: #1a1d2e;
+            --text2-topbar: #4a4f6a;
+            --text3-topbar: #8a90a8;
+            --gold-topbar: #b8860b;
+            --amber-topbar: #c47d00;
         }
-        .dot {
-            padding: 0 12px; min-width: 36px; height: 30px;
-            background: var(--gold); border-radius: 40px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 12px; font-weight: 800; color: #000; letter-spacing: .5px;
+        .hub-topbar-left, .hub-topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
         }
-        .header-right { display: flex; align-items: center; gap: .8rem; }
-        .hdate { font-size: 11px; color: var(--text3); font-variant-numeric: tabular-nums; white-space: nowrap; }
-        .theme-btn {
-            background: var(--bg3); border: 1px solid var(--border);
-            border-radius: 30px; width: 34px; height: 34px;
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer; font-size: 16px; transition: border-color .2s;
+        .hub-topbar-center {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            pointer-events: none;
         }
-        .theme-btn:hover { border-color: var(--gold); }
+        .hub-pbf-badge {
+            background: var(--gold-topbar);
+            padding: 0 12px;
+            height: 30px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 800;
+            color: #000;
+            letter-spacing: 0.5px;
+        }
+        .hub-topbar-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-topbar);
+            white-space: nowrap;
+        }
+        .hub-back-btn, .hub-newtab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: transparent;
+            border: 1px solid var(--border-topbar);
+            border-radius: 8px;
+            color: var(--text2-topbar);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 5px 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+        .hub-back-btn:hover, .hub-newtab-btn:hover {
+            border-color: var(--amber-topbar);
+            color: var(--gold-topbar);
+            background: var(--bg-topbar);
+        }
+        .hub-back-btn .material-symbols-outlined,
+        .hub-newtab-btn .material-symbols-outlined {
+            font-size: 16px;
+        }
+        .hub-active-tool {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--gold-topbar);
+            white-space: nowrap;
+            background: transparent;
+        }
+        .hub-clock {
+            font-size: 11px;
+            color: var(--text3-topbar);
+            font-variant-numeric: tabular-nums;
+            background: var(--bg-topbar);
+            padding: 4px 10px;
+            border-radius: 30px;
+            border: 1px solid var(--border-topbar);
+        }
+        .hub-theme-btn {
+            background: var(--bg-topbar);
+            border: 1px solid var(--border-topbar);
+            border-radius: 30px;
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+            transition: border-color 0.2s;
+            flex-shrink: 0;
+        }
+        .hub-theme-btn:hover {
+            border-color: var(--gold-topbar);
+        }
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 20px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        @media (max-width: 600px) {
+            .hub-back-btn span:not(.material-symbols-outlined),
+            .hub-newtab-btn span:not(.material-symbols-outlined) {
+                display: none;
+            }
+            .hub-back-btn, .hub-newtab-btn {
+                padding: 5px 8px;
+            }
+            .hub-active-tool {
+                font-size: 13px;
+                max-width: 140px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .hub-clock {
+                font-size: 10px;
+                padding: 4px 6px;
+            }
+        }
+        @media (max-width: 480px) {
+            .hub-topbar-title {
+                display: none;
+            }
+            .hub-topbar-center {
+                position: static;
+                transform: none;
+                margin: 0 auto;
+            }
+        }
+        /* ==================== FIM TOPBAR ==================== */
+
+        /* Estilos originais da página (ajustados para ocupar 100% largura) */
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background: var(--bg); font-family: "DM Sans", sans-serif; color: var(--text); padding: 0 20px 28px; min-height: 100vh; transition: background .2s, color .2s; }
-        .container { max-width: 1100px; margin: 0 auto; padding-top: 28px; }
+        body { background: var(--bg); font-family: "DM Sans", sans-serif; color: var(--text); padding: 0; min-height: 100vh; transition: background .2s, color .2s; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
 
         /* ── Header ── */
         .page-header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:6px; }
@@ -126,7 +267,7 @@
         .autocomplete-item:hover, .autocomplete-item.active { background:var(--bg3); }
         .autocomplete-item.active { border-left:3px solid var(--amber); }
 
-        /* ── Rating badges ── */
+        /* ── Rating badges (reutilizado como status) ── */
         .rating-badge { font-size:.68rem; padding:3px 10px; border-radius:20px; font-weight:700; white-space:nowrap; }
         .rating-green { background:rgba(46,204,113,.12); color:var(--green); border:1px solid rgba(46,204,113,.3); }
         .rating-red   { background:rgba(231,76,60,.12);  color:var(--red);   border:1px solid rgba(231,76,60,.3); }
@@ -139,7 +280,6 @@
             padding-bottom:16px; margin-bottom:18px;
             border-bottom:1px solid var(--border);
         }
-        .material-symbols-outlined { font-family: "Material Symbols Outlined"; font-size: 22px; font-style: normal; font-weight: 400; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; word-wrap: normal; direction: ltr; -webkit-font-smoothing: antialiased; }
         .inst-icon {
             width:44px; height:44px; border-radius:12px;
             background:rgba(245,200,66,.08); border:1px solid rgba(245,200,66,.2);
@@ -253,21 +393,34 @@
         .fundo-item-wrap:hover { border-color:rgba(74,158,255,.3); }
         .fundo-item-wrap.open { border-color:rgba(74,158,255,.4); }
 
-        @media (max-width:640px) { body { padding:16px; } .inst-name { font-size:1rem; } }
+        @media (max-width:640px) { body { padding:0; } .inst-name { font-size:1rem; } .container { padding: 20px 16px; } }
     </style>
 </head>
 <body>
 
-<header class="header">
-    <div class="header-logo">
-        <div class="dot">PBF</div>
-        Fundos de Investimento — Lista Aprovada
+<!-- ==================== TOPBAR PADRÃO HUB FINANCEIRO ==================== -->
+<div class="hub-topbar">
+    <div class="hub-topbar-left">
+        <div class="hub-pbf-badge">PBF</div>
+        <span class="hub-topbar-title">Hub Financeiro</span>
+        <button class="hub-back-btn" id="hubBackBtn">
+            <span class="material-symbols-outlined">arrow_back</span>
+            <span>Voltar ao início</span>
+        </button>
     </div>
-    <div class="header-right">
-        <div class="hdate" id="hDate"></div>
-        <button class="theme-btn" id="themeBtn">🌙</button>
+    <div class="hub-topbar-center">
+        <span id="hubActiveToolName" class="hub-active-tool">Fundos Aprovados</span>
     </div>
-</header>
+    <div class="hub-topbar-right">
+        <button class="hub-newtab-btn" id="hubNewTabBtn">
+            <span class="material-symbols-outlined">open_in_new</span>
+            <span>Nova aba</span>
+        </button>
+        <span class="hub-clock" id="hubClock"></span>
+        <button class="hub-theme-btn" id="hubThemeBtn">🌙</button>
+    </div>
+</div>
+<!-- ==================== FIM TOPBAR ==================== -->
 
 <div class="container">
     <div class="card">
@@ -341,8 +494,8 @@
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 100.0,
         "TempoResgate": 8,
-        "Tipo": "P\u00f3s-Fixado",
-        "Categoria": "Cr\u00e9dito High Grade",
+        "Tipo": "Pós-Fixado",
+        "Categoria": "Crédito High Grade",
         "Status": "Aprovado"
     },
     {
@@ -391,8 +544,8 @@
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 1000.0,
         "TempoResgate": 1,
-        "Tipo": "P\u00f3s-Fixado",
-        "Categoria": "Banc\u00e1rios",
+        "Tipo": "Pós-Fixado",
+        "Categoria": "Bancários",
         "Status": "Aprovado"
     },
     {
@@ -401,8 +554,8 @@
         "TipoInvestidor": "Investidor Qualificado",
         "AplicacaoMinima": 100.0,
         "TempoResgate": 21,
-        "Tipo": "P\u00f3s",
-        "Categoria": "Cr\u00e9dito High Grade",
+        "Tipo": "Pós",
+        "Categoria": "Crédito High Grade",
         "Status": "Reprovado"
     },
     {
@@ -411,8 +564,8 @@
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 100.0,
         "TempoResgate": 0,
-        "Tipo": "P\u00f3s-Fixado",
-        "Categoria": "Banc\u00e1rios",
+        "Tipo": "Pós-Fixado",
+        "Categoria": "Bancários",
         "Status": "Aprovado"
     },
     {
@@ -421,8 +574,8 @@
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 500.0,
         "TempoResgate": 10,
-        "Tipo": "P\u00f3s-Fixado",
-        "Categoria": "Cr\u00e9dito High Grade",
+        "Tipo": "Pós-Fixado",
+        "Categoria": "Crédito High Grade",
         "Status": "Aprovado"
     },
     {
@@ -431,8 +584,8 @@
         "TipoInvestidor": "Investidor Qualificado",
         "AplicacaoMinima": 1000.0,
         "TempoResgate": 31,
-        "Tipo": "P\u00f3s-Fixado",
-        "Categoria": "Cr\u00e9dito High Yield",
+        "Tipo": "Pós-Fixado",
+        "Categoria": "Crédito High Yield",
         "Status": "Aprovado"
     },
     {
@@ -441,8 +594,8 @@
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 100.0,
         "TempoResgate": 6,
-        "Tipo": "P\u00f3s-Fixado",
-        "Categoria": "Cr\u00e9dito High Grade",
+        "Tipo": "Pós-Fixado",
+        "Categoria": "Crédito High Grade",
         "Status": "Aprovado"
     },
     {
@@ -451,7 +604,7 @@
         "TipoInvestidor": "Investidor Qualificado",
         "AplicacaoMinima": 1000.0,
         "TempoResgate": 31,
-        "Tipo": "P\u00f3s-Fixado",
+        "Tipo": "Pós-Fixado",
         "Categoria": "FIDC",
         "Status": "Aprovado"
     },
@@ -461,7 +614,7 @@
         "TipoInvestidor": "Investidor Qualificado",
         "AplicacaoMinima": 100.0,
         "TempoResgate": 21,
-        "Tipo": "P\u00f3s-Fixado",
+        "Tipo": "Pós-Fixado",
         "Categoria": "FIDC",
         "Status": "Aprovado"
     },
@@ -471,8 +624,8 @@
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 500.0,
         "TempoResgate": 30,
-        "Tipo": "P\u00f3s-Fixado",
-        "Categoria": "Cr\u00e9dito High Yield",
+        "Tipo": "Pós-Fixado",
+        "Categoria": "Crédito High Yield",
         "Status": "Aprovado"
     },
     {
@@ -481,8 +634,8 @@
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 100.0,
         "TempoResgate": 9,
-        "Tipo": "Renda Vari\u00e1vel Global",
-        "Categoria": "A\u00e7\u00f5es Ativo",
+        "Tipo": "Renda Variável Global",
+        "Categoria": "Ações Ativo",
         "Status": "Aprovado"
     },
     {
@@ -501,8 +654,8 @@
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 100.0,
         "TempoResgate": 9,
-        "Tipo": "Renda Vari\u00e1vel",
-        "Categoria": "A\u00e7\u00f5es Ativo",
+        "Tipo": "Renda Variável",
+        "Categoria": "Ações Ativo",
         "Status": "Reprovado"
     },
     {
@@ -511,22 +664,22 @@
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 5000.0,
         "TempoResgate": 32,
-        "Tipo": "Renda Vari\u00e1vel",
-        "Categoria": "Renda Vari\u00e1vel Long Only",
+        "Tipo": "Renda Variável",
+        "Categoria": "Renda Variável Long Only",
         "Status": "Reprovado"
     },
     {
-        "Nome": "Ita\u00fa High Yield II Prev XP Seg FIM CP",
+        "Nome": "Itaú High Yield II Prev XP Seg FIM CP",
         "CNPJ": "49.227.982/0001-48",
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 100.0,
         "TempoResgate": 3,
-        "Tipo": "P\u00f3s",
-        "Categoria": "Cr\u00e9dito High Yield",
+        "Tipo": "Pós",
+        "Categoria": "Crédito High Yield",
         "Status": "Reprovado"
     },
     {
-        "Nome": "Ita\u00fa Janeiro Distribuidores FIF CIC Mult - Resp Limitada",
+        "Nome": "Itaú Janeiro Distribuidores FIF CIC Mult - Resp Limitada",
         "CNPJ": "52.285.727/0001-66",
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 500.0,
@@ -541,7 +694,7 @@
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 502.0,
         "TempoResgate": 91,
-        "Tipo": "P\u00f3s",
+        "Tipo": "Pós",
         "Categoria": "FIDC",
         "Status": "Reprovado"
     },
@@ -571,28 +724,28 @@
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 100.0,
         "TempoResgate": 9,
-        "Tipo": "P\u00f3s-Fixado",
-        "Categoria": "Cr\u00e9dito High Grade",
+        "Tipo": "Pós-Fixado",
+        "Categoria": "Crédito High Grade",
         "Status": "Aprovado"
     },
     {
-        "Nome": "Kinea Prev XP Seg IPCA Din\u00e2mico FICFI RF",
+        "Nome": "Kinea Prev XP Seg IPCA Dinâmico FICFI RF",
         "CNPJ": "37.053.502/0001-90",
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 100.0,
         "TempoResgate": 1,
-        "Tipo": "Infla\u00e7\u00e3o",
-        "Categoria": "Cr\u00e9dito High Grade",
+        "Tipo": "Inflação",
+        "Categoria": "Crédito High Grade",
         "Status": "Aprovado"
     },
     {
-        "Nome": "Leblon A\u00e7\u00f5es II Institucional FIC FIA",
+        "Nome": "Leblon Ações II Institucional FIC FIA",
         "CNPJ": "26.768.800/0001-40",
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 1000.0,
         "TempoResgate": 30,
-        "Tipo": "Renda Vari\u00e1vel",
-        "Categoria": "A\u00e7\u00f5es Ativo",
+        "Tipo": "Renda Variável",
+        "Categoria": "Ações Ativo",
         "Status": "Aprovado"
     },
     {
@@ -601,8 +754,8 @@
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 100.0,
         "TempoResgate": 30,
-        "Tipo": "P\u00f3s-Fixado",
-        "Categoria": "Cr\u00e9dito High Grade",
+        "Tipo": "Pós-Fixado",
+        "Categoria": "Crédito High Grade",
         "Status": "Aprovado"
     },
     {
@@ -611,8 +764,8 @@
         "TipoInvestidor": "Investidor Qualificado",
         "AplicacaoMinima": 100.0,
         "TempoResgate": 6,
-        "Tipo": "Renda Vari\u00e1vel Global",
-        "Categoria": "A\u00e7\u00f5es Ativo",
+        "Tipo": "Renda Variável Global",
+        "Categoria": "Ações Ativo",
         "Status": "Aprovado"
     },
     {
@@ -621,8 +774,8 @@
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 100.0,
         "TempoResgate": 0,
-        "Tipo": "P\u00f3s-Fixado",
-        "Categoria": "Cr\u00e9dito Liquidez",
+        "Tipo": "Pós-Fixado",
+        "Categoria": "Crédito Liquidez",
         "Status": "Aprovado"
     },
     {
@@ -631,8 +784,8 @@
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 1000.0,
         "TempoResgate": 0,
-        "Tipo": "P\u00f3s-Fixado",
-        "Categoria": "Banc\u00e1rios",
+        "Tipo": "Pós-Fixado",
+        "Categoria": "Bancários",
         "Status": "Aprovado"
     },
     {
@@ -641,8 +794,8 @@
         "TipoInvestidor": "Investidor Qualificado",
         "AplicacaoMinima": 100.0,
         "TempoResgate": 92,
-        "Tipo": "P\u00f3s",
-        "Categoria": "Cr\u00e9dito High Yield",
+        "Tipo": "Pós",
+        "Categoria": "Crédito High Yield",
         "Status": "Reprovado"
     },
     {
@@ -651,18 +804,18 @@
         "TipoInvestidor": "Investidor Qualificado",
         "AplicacaoMinima": 100.0,
         "TempoResgate": 22,
-        "Tipo": "Renda Vari\u00e1vel",
-        "Categoria": "A\u00e7\u00f5es Ativo",
+        "Tipo": "Renda Variável",
+        "Categoria": "Ações Ativo",
         "Status": "Aprovado"
     },
     {
-        "Nome": "Real Investor FIC de FIF em A\u00e7\u00f5es RL",
+        "Nome": "Real Investor FIC de FIF em Ações RL",
         "CNPJ": "10.500.884/0001-05",
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 5000.0,
         "TempoResgate": 29,
-        "Tipo": "Renda Vari\u00e1vel",
-        "Categoria": "A\u00e7\u00f5es Ativo",
+        "Tipo": "Renda Variável",
+        "Categoria": "Ações Ativo",
         "Status": "Aprovado"
     },
     {
@@ -671,7 +824,7 @@
         "TipoInvestidor": "Investidor Qualificado",
         "AplicacaoMinima": 500.0,
         "TempoResgate": 86,
-        "Tipo": "P\u00f3s",
+        "Tipo": "Pós",
         "Categoria": "FIDC",
         "Status": "Reprovado"
     },
@@ -681,8 +834,8 @@
         "TipoInvestidor": "Investidor Qualificado",
         "AplicacaoMinima": 100.0,
         "TempoResgate": 22,
-        "Tipo": "P\u00f3s",
-        "Categoria": "Cr\u00e9dito High Yield",
+        "Tipo": "Pós",
+        "Categoria": "Crédito High Yield",
         "Status": "Reprovado"
     },
     {
@@ -691,7 +844,7 @@
         "TipoInvestidor": "Investidor Qualificado",
         "AplicacaoMinima": 502.0,
         "TempoResgate": 60,
-        "Tipo": "P\u00f3s-Fixado",
+        "Tipo": "Pós-Fixado",
         "Categoria": "FIDC",
         "Status": "Aprovado"
     },
@@ -701,38 +854,38 @@
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 502.0,
         "TempoResgate": 60,
-        "Tipo": "P\u00f3s-Fixado",
+        "Tipo": "Pós-Fixado",
         "Categoria": "FIDC",
         "Status": "Aprovado"
     },
     {
-        "Nome": "Sparta Deb\u00eantures Incentivadas Infla\u00e7\u00e3o FIC",
+        "Nome": "Sparta Debêntures Incentivadas Inflação FIC",
         "CNPJ": "39.959.025/0001-52",
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 1000.0,
         "TempoResgate": 32,
-        "Tipo": "Infla\u00e7\u00e3o",
-        "Categoria": "Cr\u00e9dito High Grade",
+        "Tipo": "Inflação",
+        "Categoria": "Crédito High Grade",
         "Status": "Aprovado"
     },
     {
-        "Nome": "SulAm\u00e9rica Cr\u00e9dito Ativo FIRF CP LP",
+        "Nome": "SulAmérica Crédito Ativo FIRF CP LP",
         "CNPJ": "13.823.084/0001-05",
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 1000.0,
         "TempoResgate": 30,
-        "Tipo": "P\u00f3s-Fixado",
-        "Categoria": "Cr\u00e9dito High Grade",
+        "Tipo": "Pós-Fixado",
+        "Categoria": "Crédito High Grade",
         "Status": "Aprovado"
     },
     {
-        "Nome": "SulAm\u00e9rica Prev Cr\u00e9dito ESG FI RF CP",
+        "Nome": "SulAmérica Prev Crédito ESG FI RF CP",
         "CNPJ": "19.922.130/0001-00",
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 500.0,
         "TempoResgate": 8,
-        "Tipo": "P\u00f3s-Fixado",
-        "Categoria": "Cr\u00e9dito High Grade",
+        "Tipo": "Pós-Fixado",
+        "Categoria": "Crédito High Grade",
         "Status": "Aprovado"
     },
     {
@@ -741,8 +894,8 @@
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 1000.0,
         "TempoResgate": 92,
-        "Tipo": "Renda Vari\u00e1vel",
-        "Categoria": "A\u00e7\u00f5es Small Cap Ativo",
+        "Tipo": "Renda Variável",
+        "Categoria": "Ações Small Cap Ativo",
         "Status": "Aprovado"
     },
     {
@@ -751,8 +904,8 @@
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 100.0,
         "TempoResgate": 6,
-        "Tipo": "Renda Vari\u00e1vel Global",
-        "Categoria": "A\u00e7\u00f5es Passivo",
+        "Tipo": "Renda Variável Global",
+        "Categoria": "Ações Passivo",
         "Status": "Aprovado"
     },
     {
@@ -761,8 +914,8 @@
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 100.0,
         "TempoResgate": 6,
-        "Tipo": "Renda Vari\u00e1vel Global",
-        "Categoria": "A\u00e7\u00f5es Passivo",
+        "Tipo": "Renda Variável Global",
+        "Categoria": "Ações Passivo",
         "Status": "Aprovado"
     },
     {
@@ -771,18 +924,18 @@
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 100.0,
         "TempoResgate": 0,
-        "Tipo": "P\u00f3s-Fixado",
+        "Tipo": "Pós-Fixado",
         "Categoria": "Referenciado DI Soberano",
         "Status": "Aprovado"
     },
     {
-        "Nome": "Trend Infla\u00e7\u00e3o Geral FIRF LP RL",
+        "Nome": "Trend Inflação Geral FIRF LP RL",
         "CNPJ": "34.475.424/0001-24",
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 100.0,
         "TempoResgate": 1,
-        "Tipo": "Infla\u00e7\u00e3o",
-        "Categoria": "T\u00edtulos P\u00fablicos Passivo",
+        "Tipo": "Inflação",
+        "Categoria": "Títulos Públicos Passivo",
         "Status": "Aprovado"
     },
     {
@@ -791,8 +944,8 @@
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 100.0,
         "TempoResgate": 3,
-        "Tipo": "Infla\u00e7\u00e3o",
-        "Categoria": "T\u00edtulos P\u00fablicos Passivo",
+        "Tipo": "Inflação",
+        "Categoria": "Títulos Públicos Passivo",
         "Status": "Aprovado"
     },
     {
@@ -801,7 +954,7 @@
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 100.0,
         "TempoResgate": 6,
-        "Tipo": "Renda Vari\u00e1vel Global",
+        "Tipo": "Renda Variável Global",
         "Categoria": "Commodities Passivo",
         "Status": "Aprovado"
     },
@@ -811,8 +964,8 @@
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 502.0,
         "TempoResgate": 45,
-        "Tipo": "P\u00f3s-Fixado",
-        "Categoria": "Cr\u00e9dito High Yield",
+        "Tipo": "Pós-Fixado",
+        "Categoria": "Crédito High Yield",
         "Status": "Aprovado"
     },
     {
@@ -821,8 +974,8 @@
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 100.0,
         "TempoResgate": 1,
-        "Tipo": "P\u00f3s-Fixado",
-        "Categoria": "Banc\u00e1rios",
+        "Tipo": "Pós-Fixado",
+        "Categoria": "Bancários",
         "Status": "Aprovado"
     },
     {
@@ -831,8 +984,8 @@
         "TipoInvestidor": "Investidor Comum",
         "AplicacaoMinima": 100.0,
         "TempoResgate": 0,
-        "Tipo": "P\u00f3s-Fixado",
-        "Categoria": "Banc\u00e1rios",
+        "Tipo": "Pós-Fixado",
+        "Categoria": "Bancários",
         "Status": "Aprovado"
     }
     ];
@@ -1059,8 +1212,8 @@
                 const div = document.createElement('div');
                 div.className = 'autocomplete-item';
                 div.setAttribute('data-index', idx);
-                const ratingClass = getRatingColorClass(inst['Rating']);
-                const statusClass = inst['Status']==='Aprovado' ? 'rating-green' : inst['Status']==='Reprovado' ? 'rating-red' : 'rating-neutral'; div.innerHTML = `<span>${escapeHtml(inst['Nome'])}</span><span class="rating-badge ${statusClass}">${escapeHtml(inst['Status'] || '')}</span>`;
+                const statusClass = inst['Status']==='Aprovado' ? 'rating-green' : inst['Status']==='Reprovado' ? 'rating-red' : 'rating-neutral';
+                div.innerHTML = `<span>${escapeHtml(inst['Nome'])}</span><span class="rating-badge ${statusClass}">${escapeHtml(inst['Status'] || '')}</span>`;
                 div.addEventListener('click', () => {
                     searchInput.value = inst['Nome'];
                     autocompleteDiv.style.display = 'none';
@@ -1117,26 +1270,6 @@
         document.addEventListener('click', (e) => { if (e.target !== searchInput && !autocompleteDiv.contains(e.target)) { autocompleteDiv.style.display = 'none'; currentFocus = -1; } });
         toggleClearBtn();
     }
-
-        rebuildMap();
-    updateStats();
-    setupAutocomplete();
-
-    function updateClock() {
-        const el = document.getElementById('hDate');
-        if (!el) return;
-        const now = new Date();
-        el.textContent = now.toLocaleDateString('pt-BR', {weekday:'short', day:'2-digit', month:'short', year:'numeric'})
-            + ' · ' + now.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
-    }
-    updateClock(); setInterval(updateClock, 1000);
-
-    let isDark = true;
-    document.getElementById('themeBtn').addEventListener('click', () => {
-        isDark = !isDark;
-        document.body.classList.toggle('light', !isDark);
-        document.getElementById('themeBtn').textContent = isDark ? '🌙' : '☀️';
-    });
 
     // ── Ver todos ──
     let listVisible = false;
@@ -1221,6 +1354,59 @@
         }
     }
 
+    // ── TOPBAR FUNCTIONS (tema, relógio, navegação) ──
+    function updateHubClock() {
+        const el = document.getElementById('hubClock');
+        if (!el) return;
+        const now = new Date();
+        el.textContent = now.toLocaleDateString('pt-BR', {weekday:'short', day:'2-digit', month:'short', year:'numeric'})
+            + ' · ' + now.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+    }
+    updateHubClock();
+    setInterval(updateHubClock, 1000);
+
+    function initHubTheme() {
+        const savedTheme = localStorage.getItem('theme');
+        const btnTheme = document.getElementById('hubThemeBtn');
+        if (savedTheme === 'light') {
+            document.body.classList.add('light');
+            if(btnTheme) btnTheme.textContent = '☀️';
+        } else {
+            document.body.classList.remove('light');
+            if(btnTheme) btnTheme.textContent = '🌙';
+        }
+        if(btnTheme) {
+            btnTheme.addEventListener('click', () => {
+                if (document.body.classList.contains('light')) {
+                    document.body.classList.remove('light');
+                    localStorage.setItem('theme', 'dark');
+                    btnTheme.textContent = '🌙';
+                } else {
+                    document.body.classList.add('light');
+                    localStorage.setItem('theme', 'light');
+                    btnTheme.textContent = '☀️';
+                }
+            });
+        }
+    }
+    initHubTheme();
+
+    document.getElementById('hubBackBtn')?.addEventListener('click', () => {
+        if (window.self !== window.top) {
+            window.parent.postMessage({ action: 'hubNavigate', target: 'home' }, '*');
+        } else {
+            window.location.href = "https://pabloads2020-lang.github.io/Dashboard-Ferramentas-Integradas/";
+        }
+    });
+    document.getElementById('hubNewTabBtn')?.addEventListener('click', () => {
+        window.open(window.location.href, '_blank');
+    });
+
+    // ── INICIALIZAÇÃO ──
+    rebuildMap();
+    updateStats();
+    setupAutocomplete();
+
     document.getElementById('verTodosBtn').addEventListener('click', () => {
         listVisible = !listVisible;
         const btn = document.getElementById('verTodosBtn');
@@ -1260,8 +1446,6 @@
             modal.style.display = 'none';
         } catch (err) { alert('Erro: '+err.message); }
     });
-
-
 </script>
 </body>
 </html>
