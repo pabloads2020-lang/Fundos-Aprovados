@@ -1091,6 +1091,13 @@
                 const term = searchInput ? searchInput.value.trim() : '';
                 if (term.length >= 2) searchInput.dispatchEvent(new Event('input'));
                 else renderDetalhes(null);
+
+                // Clicar em "aprovados"/"reprovados"/"todos" já abre a lista filtrada correspondente,
+                // reaproveitando o mesmo botão e função do "Ver todos".
+                listVisible = true;
+                const btnVerTodos = document.getElementById('verTodosBtn');
+                if (btnVerTodos) { btnVerTodos.classList.add('active'); btnVerTodos.textContent = '✕ Fechar lista'; }
+                renderListaFundos(activeRatingFilter === 'all' ? null : activeRatingFilter);
             });
         });
     }
